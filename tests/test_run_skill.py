@@ -310,7 +310,7 @@ class CliTests(unittest.TestCase):
     def test_missing_key_gives_a_clear_error(self):
         result = self._run(["--limit", "1"])
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("MINIMAX2_API_KEY", result.stderr)
+        self.assertIn("MINIMAX_API_KEY", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
 
