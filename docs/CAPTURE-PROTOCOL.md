@@ -226,7 +226,7 @@
 1. **Сцены из фотографий.** Восприятие делает мультимодальная модель:
 
    ```
-   export MINIMAX2_API_KEY=...
+   export MINIMAX_API_KEY=...
    python3 -m tools.elementarno.cli perceive photos/sill-01-before.jpg \
        --out eval/pairs/real/sill-01/before.json --raw eval/pairs/real/sill-01/before.raw.json
    ```

@@ -213,11 +213,13 @@ class PerceptionError(RuntimeError):
 def resolve_api_key(explicit=None):
     if explicit:
         return explicit
-    for name in ("MINIMAX2_API_KEY", "MINIMAX_API_KEY", "MINIMAX_API_KEY_2"):
+    # Каноническое имя ключа идёт первым: MINIMAX2_API_KEY — остаток второго
+    # аккаунта, отдельного ключа у него больше нет.
+    for name in ("MINIMAX_API_KEY", "MINIMAX_API_KEY_2", "MINIMAX2_API_KEY"):
         value = os.environ.get(name)
         if value:
             return value
-    raise PerceptionError("нет ключа MiniMax: задайте MINIMAX2_API_KEY")
+    raise PerceptionError("нет ключа MiniMax: задайте MINIMAX_API_KEY")
 
 
 def normalize_scene(scene):
